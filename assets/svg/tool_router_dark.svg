@@ -1,0 +1,276 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Tool router dispatch circuit mapping problem types to engineering tools across five branches">
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#242728"/>
+      <stop offset="100%" stop-color="#1d2021"/>
+    </linearGradient>
+    <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="0.85" fill="#504945" fill-opacity="0.34"/>
+    </pattern>
+    <clipPath id="frame-clip">
+      <rect x="1.5" y="1.5" width="1197" height="297" rx="13" ry="13"/>
+    </clipPath>
+    <style>
+      .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .hdr-title { font-size: 11.5px; font-weight: 700; letter-spacing: 2px; }
+      .hdr-sub { font-size: 10.5px; letter-spacing: 1.5px; }
+      .entry-kicker { font-size: 9.5px; font-weight: 700; letter-spacing: 1.8px; }
+      .entry-title { font-size: 14px; font-weight: 600; }
+      .entry-sub { font-size: 9.8px; }
+      .gate-idx { font-size: 10px; font-weight: 700; letter-spacing: 0.4px; }
+      .gate-text { font-size: 12.5px; font-weight: 600; }
+      .yes-tag { font-size: 9.2px; font-weight: 700; letter-spacing: 1.2px; opacity: 0.82; }
+      .term-text { font-size: 13px; font-weight: 600; }
+      .badge-text { font-size: 9.5px; font-weight: 700; letter-spacing: 1.2px; }
+      @keyframes traceDash {
+        from { stroke-dashoffset: 60; }
+        to { stroke-dashoffset: 0; }
+      }
+      .trace-flow {
+        stroke-dasharray: 12 48;
+        animation: traceDash 3.6s linear infinite;
+      }
+      @keyframes statusPulse {
+        0%, 100% { opacity: 0.22; transform: scale(1); }
+        50% { opacity: 0.52; transform: scale(1.35); }
+      }
+      .status-halo {
+        transform-origin: 28px 22px;
+        animation: statusPulse 2.8s ease-in-out infinite;
+      }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="298" rx="14" ry="14" fill="url(#bg-grad)" stroke="#3c3836" stroke-width="1"/>
+
+  <g clip-path="url(#frame-clip)">
+    <rect x="1" y="1" width="1198" height="41" fill="#141617"/>
+    <rect x="1" y="42" width="1198" height="257" fill="url(#dot-grid)"/>
+    <line x1="1" y1="42" x2="1199" y2="42" stroke="#3c3836" stroke-width="1"/>
+
+    <g id="header-bar">
+      <circle cx="28" cy="22" r="5.5" fill="#fe8019" class="status-halo"/>
+      <circle cx="28" cy="22" r="3.2" fill="#fe8019"/>
+      <text x="42" y="26" class="mono hdr-title" fill="#ebdbb2">TOOL ROUTER</text>
+      <text x="1172" y="25.5" text-anchor="end" class="mono hdr-sub" fill="#a89984">DISPATCH CIRCUIT · 5 BRANCHES</text>
+    </g>
+
+    <g id="registration-ticks" fill="none" stroke="#a89984" stroke-width="1.1" stroke-opacity="0.48">
+      <path d="M 12 61 L 12 51 L 22 51"/>
+      <path d="M 1178 51 L 1188 51 L 1188 61"/>
+      <path d="M 12 278 L 12 288 L 22 288"/>
+      <path d="M 1178 288 L 1188 288 L 1188 278"/>
+    </g>
+
+    <g id="circuit-bus">
+      <line x1="210" y1="170" x2="246" y2="170" stroke="#fe8019" stroke-width="1.45" stroke-opacity="0.72"/>
+      <line x1="246" y1="78" x2="246" y2="270" stroke="#504945" stroke-width="1.45"/>
+      <line x1="246" y1="78" x2="284" y2="78" stroke="#fe8019" stroke-width="1.35" stroke-opacity="0.48"/>
+      <line x1="614" y1="78" x2="716" y2="78" stroke="#fe8019" stroke-width="1.35" stroke-opacity="0.42"/>
+      <line x1="614" y1="78" x2="716" y2="78" class="trace-flow" stroke="#fe8019" stroke-width="1.45" stroke-opacity="0.72" style="animation-duration: 3.2s; animation-delay: -1.0s;"/>
+      <path d="M 707 74.4 L 712.5 78 L 707 81.6" fill="none" stroke="#fe8019" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.88"/>
+      <line x1="246" y1="126" x2="284" y2="126" stroke="#83a598" stroke-width="1.35" stroke-opacity="0.48"/>
+      <line x1="614" y1="126" x2="716" y2="126" stroke="#83a598" stroke-width="1.35" stroke-opacity="0.42"/>
+      <line x1="614" y1="126" x2="716" y2="126" class="trace-flow" stroke="#83a598" stroke-width="1.45" stroke-opacity="0.72" style="animation-duration: 3.6s; animation-delay: -2.0s;"/>
+      <path d="M 707 122.4 L 712.5 126 L 707 129.6" fill="none" stroke="#83a598" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.88"/>
+      <line x1="246" y1="174" x2="284" y2="174" stroke="#fabd2f" stroke-width="1.35" stroke-opacity="0.48"/>
+      <line x1="614" y1="174" x2="716" y2="174" stroke="#fabd2f" stroke-width="1.35" stroke-opacity="0.42"/>
+      <line x1="614" y1="174" x2="716" y2="174" class="trace-flow" stroke="#fabd2f" stroke-width="1.45" stroke-opacity="0.72" style="animation-duration: 4.0s; animation-delay: -1.2s;"/>
+      <path d="M 707 170.4 L 712.5 174 L 707 177.6" fill="none" stroke="#fabd2f" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.88"/>
+      <line x1="246" y1="222" x2="284" y2="222" stroke="#b8bb26" stroke-width="1.35" stroke-opacity="0.48"/>
+      <line x1="614" y1="222" x2="716" y2="222" stroke="#b8bb26" stroke-width="1.35" stroke-opacity="0.42"/>
+      <line x1="614" y1="222" x2="716" y2="222" class="trace-flow" stroke="#b8bb26" stroke-width="1.45" stroke-opacity="0.72" style="animation-duration: 4.4s; animation-delay: -3.1s;"/>
+      <path d="M 707 218.4 L 712.5 222 L 707 225.6" fill="none" stroke="#b8bb26" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.88"/>
+      <line x1="246" y1="270" x2="284" y2="270" stroke="#fb4934" stroke-width="1.35" stroke-opacity="0.48"/>
+      <line x1="614" y1="270" x2="716" y2="270" stroke="#fb4934" stroke-width="1.35" stroke-opacity="0.42"/>
+      <line x1="614" y1="270" x2="716" y2="270" class="trace-flow" stroke="#fb4934" stroke-width="1.45" stroke-opacity="0.72" style="animation-duration: 4.8s; animation-delay: -1.9s;"/>
+      <path d="M 707 266.4 L 712.5 270 L 707 273.6" fill="none" stroke="#fb4934" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.88"/>
+      <circle cx="246" cy="170" r="2.7" fill="#fe8019" stroke="#1d2021" stroke-width="1"/>
+    </g>
+
+    <g id="signal-pulses">
+      <g>
+        <circle cx="0" cy="0" r="4.8" fill="#fe8019" opacity="0.22"/>
+        <circle cx="0" cy="0" r="2.2" fill="#fe8019"/>
+        <circle cx="0" cy="0" r="0.85" fill="#ebdbb2"/>
+        <animateMotion dur="3.2s" begin="-1.9s" repeatCount="indefinite" path="M 210 170 L 246 170 L 246 78 L 284 78"/>
+        <animate attributeName="opacity" values="0.25;1;1;0.25" keyTimes="0;0.1;0.9;1" dur="3.2s" begin="-1.9s" repeatCount="indefinite"/>
+      </g>
+      <g>
+        <circle cx="0" cy="0" r="5.6" fill="#fe8019" opacity="0.24"/>
+        <circle cx="0" cy="0" r="3.5" fill="none" stroke="#fe8019" stroke-width="0.8" opacity="0.58"/>
+        <circle cx="0" cy="0" r="2.4" fill="#fe8019"/>
+        <circle cx="0" cy="0" r="0.95" fill="#ebdbb2"/>
+        <animateMotion dur="3.2s" begin="-1.0s" repeatCount="indefinite" path="M 614 78 L 716 78"/>
+        <animate attributeName="opacity" values="0.3;1;1;0.3" keyTimes="0;0.1;0.9;1" dur="3.2s" begin="-1.0s" repeatCount="indefinite"/>
+      </g>
+      <g>
+        <circle cx="0" cy="0" r="4.8" fill="#83a598" opacity="0.22"/>
+        <circle cx="0" cy="0" r="2.2" fill="#83a598"/>
+        <circle cx="0" cy="0" r="0.85" fill="#ebdbb2"/>
+        <animateMotion dur="3.6s" begin="-0.9s" repeatCount="indefinite" path="M 210 170 L 246 170 L 246 126 L 284 126"/>
+        <animate attributeName="opacity" values="0.25;1;1;0.25" keyTimes="0;0.1;0.9;1" dur="3.6s" begin="-0.9s" repeatCount="indefinite"/>
+      </g>
+      <g>
+        <circle cx="0" cy="0" r="5.6" fill="#83a598" opacity="0.24"/>
+        <circle cx="0" cy="0" r="3.5" fill="none" stroke="#83a598" stroke-width="0.8" opacity="0.58"/>
+        <circle cx="0" cy="0" r="2.4" fill="#83a598"/>
+        <circle cx="0" cy="0" r="0.95" fill="#ebdbb2"/>
+        <animateMotion dur="3.6s" begin="-2.0s" repeatCount="indefinite" path="M 614 126 L 716 126"/>
+        <animate attributeName="opacity" values="0.3;1;1;0.3" keyTimes="0;0.1;0.9;1" dur="3.6s" begin="-2.0s" repeatCount="indefinite"/>
+      </g>
+      <g>
+        <circle cx="0" cy="0" r="4.8" fill="#fabd2f" opacity="0.22"/>
+        <circle cx="0" cy="0" r="2.2" fill="#fabd2f"/>
+        <circle cx="0" cy="0" r="0.85" fill="#ebdbb2"/>
+        <animateMotion dur="4.0s" begin="-2.6s" repeatCount="indefinite" path="M 210 170 L 246 170 L 246 174 L 284 174"/>
+        <animate attributeName="opacity" values="0.25;1;1;0.25" keyTimes="0;0.1;0.9;1" dur="4.0s" begin="-2.6s" repeatCount="indefinite"/>
+      </g>
+      <g>
+        <circle cx="0" cy="0" r="5.6" fill="#fabd2f" opacity="0.24"/>
+        <circle cx="0" cy="0" r="3.5" fill="none" stroke="#fabd2f" stroke-width="0.8" opacity="0.58"/>
+        <circle cx="0" cy="0" r="2.4" fill="#fabd2f"/>
+        <circle cx="0" cy="0" r="0.95" fill="#ebdbb2"/>
+        <animateMotion dur="4.0s" begin="-1.2s" repeatCount="indefinite" path="M 614 174 L 716 174"/>
+        <animate attributeName="opacity" values="0.3;1;1;0.3" keyTimes="0;0.1;0.9;1" dur="4.0s" begin="-1.2s" repeatCount="indefinite"/>
+      </g>
+      <g>
+        <circle cx="0" cy="0" r="4.8" fill="#b8bb26" opacity="0.22"/>
+        <circle cx="0" cy="0" r="2.2" fill="#b8bb26"/>
+        <circle cx="0" cy="0" r="0.85" fill="#ebdbb2"/>
+        <animateMotion dur="4.4s" begin="-1.5s" repeatCount="indefinite" path="M 210 170 L 246 170 L 246 222 L 284 222"/>
+        <animate attributeName="opacity" values="0.25;1;1;0.25" keyTimes="0;0.1;0.9;1" dur="4.4s" begin="-1.5s" repeatCount="indefinite"/>
+      </g>
+      <g>
+        <circle cx="0" cy="0" r="5.6" fill="#b8bb26" opacity="0.24"/>
+        <circle cx="0" cy="0" r="3.5" fill="none" stroke="#b8bb26" stroke-width="0.8" opacity="0.58"/>
+        <circle cx="0" cy="0" r="2.4" fill="#b8bb26"/>
+        <circle cx="0" cy="0" r="0.95" fill="#ebdbb2"/>
+        <animateMotion dur="4.4s" begin="-3.1s" repeatCount="indefinite" path="M 614 222 L 716 222"/>
+        <animate attributeName="opacity" values="0.3;1;1;0.3" keyTimes="0;0.1;0.9;1" dur="4.4s" begin="-3.1s" repeatCount="indefinite"/>
+      </g>
+      <g>
+        <circle cx="0" cy="0" r="4.8" fill="#fb4934" opacity="0.22"/>
+        <circle cx="0" cy="0" r="2.2" fill="#fb4934"/>
+        <circle cx="0" cy="0" r="0.85" fill="#ebdbb2"/>
+        <animateMotion dur="4.8s" begin="-3.6s" repeatCount="indefinite" path="M 210 170 L 246 170 L 246 270 L 284 270"/>
+        <animate attributeName="opacity" values="0.25;1;1;0.25" keyTimes="0;0.1;0.9;1" dur="4.8s" begin="-3.6s" repeatCount="indefinite"/>
+      </g>
+      <g>
+        <circle cx="0" cy="0" r="5.6" fill="#fb4934" opacity="0.24"/>
+        <circle cx="0" cy="0" r="3.5" fill="none" stroke="#fb4934" stroke-width="0.8" opacity="0.58"/>
+        <circle cx="0" cy="0" r="2.4" fill="#fb4934"/>
+        <circle cx="0" cy="0" r="0.95" fill="#ebdbb2"/>
+        <animateMotion dur="4.8s" begin="-1.9s" repeatCount="indefinite" path="M 614 270 L 716 270"/>
+        <animate attributeName="opacity" values="0.3;1;1;0.3" keyTimes="0;0.1;0.9;1" dur="4.8s" begin="-1.9s" repeatCount="indefinite"/>
+      </g>
+    </g>
+
+    <g id="entry-node">
+      <rect x="28" y="132" width="182" height="76" rx="8" fill="#242728" stroke="#504945" stroke-width="1.05"/>
+      <rect x="34" y="144" width="3" height="52" rx="1.5" fill="#fe8019"/>
+      <text x="46" y="153" class="mono entry-kicker" fill="#fe8019">INPUT</text>
+      <text x="196" y="153" text-anchor="end" class="mono entry-kicker" fill="#a89984" opacity="0.72">00</text>
+      <text x="46" y="174" class="sans entry-title" fill="#ebdbb2">Problem Arrives</text>
+      <text x="46" y="193" class="mono entry-sub" fill="#a89984">measure · layout first</text>
+      <circle cx="210" cy="170" r="3" fill="#141617" stroke="#fe8019" stroke-width="1.4"/>
+    </g>
+
+    <g id="decision-gates">
+      <g>
+        <rect x="284" y="60" width="330" height="36" rx="6" fill="#242728" stroke="#fe8019" stroke-width="1" stroke-opacity="0.42"/>
+        <rect x="290" y="69" width="3" height="18" rx="1.5" fill="#fe8019"/>
+        <rect x="300" y="69" width="24" height="18" rx="4" fill="#141617" stroke="#3c3836" stroke-width="0.85"/>
+        <text x="312" y="81.5" text-anchor="middle" class="mono gate-idx" fill="#fe8019">01</text>
+        <text x="334" y="82.3" class="sans gate-text" fill="#ebdbb2">Hot Path / Raw ABI?</text>
+        <text x="598" y="81.4" text-anchor="end" class="mono yes-tag" fill="#fe8019">YES</text>
+        <circle cx="284" cy="78" r="2.7" fill="#141617" stroke="#fe8019" stroke-width="1.35"/>
+        <circle cx="614" cy="78" r="2.7" fill="#141617" stroke="#fe8019" stroke-width="1.35"/>
+      </g>
+      <g>
+        <rect x="284" y="108" width="330" height="36" rx="6" fill="#242728" stroke="#83a598" stroke-width="1" stroke-opacity="0.42"/>
+        <rect x="290" y="117" width="3" height="18" rx="1.5" fill="#83a598"/>
+        <rect x="300" y="117" width="24" height="18" rx="4" fill="#141617" stroke="#3c3836" stroke-width="0.85"/>
+        <text x="312" y="129.5" text-anchor="middle" class="mono gate-idx" fill="#83a598">02</text>
+        <text x="334" y="130.3" class="sans gate-text" fill="#ebdbb2">Data / Window Queries?</text>
+        <text x="598" y="129.4" text-anchor="end" class="mono yes-tag" fill="#83a598">YES</text>
+        <circle cx="284" cy="126" r="2.7" fill="#141617" stroke="#83a598" stroke-width="1.35"/>
+        <circle cx="614" cy="126" r="2.7" fill="#141617" stroke="#83a598" stroke-width="1.35"/>
+      </g>
+      <g>
+        <rect x="284" y="156" width="330" height="36" rx="6" fill="#242728" stroke="#fabd2f" stroke-width="1" stroke-opacity="0.42"/>
+        <rect x="290" y="165" width="3" height="18" rx="1.5" fill="#fabd2f"/>
+        <rect x="300" y="165" width="24" height="18" rx="4" fill="#141617" stroke="#3c3836" stroke-width="0.85"/>
+        <text x="312" y="177.5" text-anchor="middle" class="mono gate-idx" fill="#fabd2f">03</text>
+        <text x="334" y="178.3" class="sans gate-text" fill="#ebdbb2">Syntax / Formal Proofs?</text>
+        <text x="598" y="177.4" text-anchor="end" class="mono yes-tag" fill="#fabd2f">YES</text>
+        <circle cx="284" cy="174" r="2.7" fill="#141617" stroke="#fabd2f" stroke-width="1.35"/>
+        <circle cx="614" cy="174" r="2.7" fill="#141617" stroke="#fabd2f" stroke-width="1.35"/>
+      </g>
+      <g>
+        <rect x="284" y="204" width="330" height="36" rx="6" fill="#242728" stroke="#b8bb26" stroke-width="1" stroke-opacity="0.42"/>
+        <rect x="290" y="213" width="3" height="18" rx="1.5" fill="#b8bb26"/>
+        <rect x="300" y="213" width="24" height="18" rx="4" fill="#141617" stroke="#3c3836" stroke-width="0.85"/>
+        <text x="312" y="225.5" text-anchor="middle" class="mono gate-idx" fill="#b8bb26">04</text>
+        <text x="334" y="226.3" class="sans gate-text" fill="#ebdbb2">Browser UI Surface?</text>
+        <text x="598" y="225.4" text-anchor="end" class="mono yes-tag" fill="#b8bb26">YES</text>
+        <circle cx="284" cy="222" r="2.7" fill="#141617" stroke="#b8bb26" stroke-width="1.35"/>
+        <circle cx="614" cy="222" r="2.7" fill="#141617" stroke="#b8bb26" stroke-width="1.35"/>
+      </g>
+      <g>
+        <rect x="284" y="252" width="330" height="36" rx="6" fill="#242728" stroke="#fb4934" stroke-width="1" stroke-opacity="0.42"/>
+        <rect x="290" y="261" width="3" height="18" rx="1.5" fill="#fb4934"/>
+        <rect x="300" y="261" width="24" height="18" rx="4" fill="#141617" stroke="#3c3836" stroke-width="0.85"/>
+        <text x="312" y="273.5" text-anchor="middle" class="mono gate-idx" fill="#fb4934">05</text>
+        <text x="334" y="274.3" class="sans gate-text" fill="#ebdbb2">14 Microservices Pitch?</text>
+        <text x="598" y="273.4" text-anchor="end" class="mono yes-tag" fill="#fb4934">YES</text>
+        <circle cx="284" cy="270" r="2.7" fill="#141617" stroke="#fb4934" stroke-width="1.35"/>
+        <circle cx="614" cy="270" r="2.7" fill="#141617" stroke="#fb4934" stroke-width="1.35"/>
+      </g>
+    </g>
+
+    <g id="terminal-nodes">
+      <g>
+        <rect x="716" y="60" width="456" height="36" rx="6" fill="#242728" stroke="#fe8019" stroke-width="1" stroke-opacity="0.42"/>
+        <circle cx="732" cy="78" r="2.8" fill="#fe8019"/>
+        <text x="746" y="82.4" class="sans term-text" fill="#ebdbb2">Rust no_std / Zig / C11</text>
+        <rect x="1066" y="68" width="94" height="20" rx="4" fill="#141617" stroke="#fe8019" stroke-width="0.9" stroke-opacity="0.52"/>
+        <text x="1113" y="81.4" text-anchor="middle" class="mono badge-text" fill="#fe8019">ZERO-UB</text>
+        <circle cx="716" cy="78" r="2.7" fill="#fe8019" stroke="#1d2021" stroke-width="1"/>
+      </g>
+      <g>
+        <rect x="716" y="108" width="456" height="36" rx="6" fill="#242728" stroke="#83a598" stroke-width="1" stroke-opacity="0.42"/>
+        <circle cx="732" cy="126" r="2.8" fill="#83a598"/>
+        <text x="746" y="130.4" class="sans term-text" fill="#ebdbb2">SQL Window Fns &amp; CTEs</text>
+        <rect x="1066" y="116" width="94" height="20" rx="4" fill="#141617" stroke="#83a598" stroke-width="0.9" stroke-opacity="0.52"/>
+        <text x="1113" y="129.4" text-anchor="middle" class="mono badge-text" fill="#83a598">SET-BASED</text>
+        <circle cx="716" cy="126" r="2.7" fill="#83a598" stroke="#1d2021" stroke-width="1"/>
+      </g>
+      <g>
+        <rect x="716" y="156" width="456" height="36" rx="6" fill="#242728" stroke="#fabd2f" stroke-width="1" stroke-opacity="0.42"/>
+        <circle cx="732" cy="174" r="2.8" fill="#fabd2f"/>
+        <text x="746" y="178.4" class="sans term-text" fill="#ebdbb2">Racket / Coq / Lean 4</text>
+        <rect x="1066" y="164" width="94" height="20" rx="4" fill="#141617" stroke="#fabd2f" stroke-width="0.9" stroke-opacity="0.52"/>
+        <text x="1113" y="177.4" text-anchor="middle" class="mono badge-text" fill="#fabd2f">STATIC</text>
+        <circle cx="716" cy="174" r="2.7" fill="#fabd2f" stroke="#1d2021" stroke-width="1"/>
+      </g>
+      <g>
+        <rect x="716" y="204" width="456" height="36" rx="6" fill="#242728" stroke="#b8bb26" stroke-width="1" stroke-opacity="0.42"/>
+        <circle cx="732" cy="222" r="2.8" fill="#b8bb26"/>
+        <text x="746" y="226.4" class="sans term-text" fill="#ebdbb2">Vanilla HTML / CSS / TS</text>
+        <rect x="1066" y="212" width="94" height="20" rx="4" fill="#141617" stroke="#b8bb26" stroke-width="0.9" stroke-opacity="0.52"/>
+        <text x="1113" y="225.4" text-anchor="middle" class="mono badge-text" fill="#b8bb26">NO-BLOAT</text>
+        <circle cx="716" cy="222" r="2.7" fill="#b8bb26" stroke="#1d2021" stroke-width="1"/>
+      </g>
+      <g>
+        <rect x="716" y="252" width="456" height="36" rx="6" fill="#242728" stroke="#fb4934" stroke-width="1" stroke-opacity="0.42"/>
+        <circle cx="732" cy="270" r="2.8" fill="#fb4934"/>
+        <text x="746" y="274.4" class="sans term-text" fill="#ebdbb2">Close Laptop</text>
+        <rect x="1066" y="260" width="94" height="20" rx="4" fill="#141617" stroke="#fb4934" stroke-width="0.9" stroke-opacity="0.52"/>
+        <text x="1113" y="273.4" text-anchor="middle" class="mono badge-text" fill="#fb4934">REJECT</text>
+        <circle cx="716" cy="270" r="2.7" fill="#fb4934" stroke="#1d2021" stroke-width="1"/>
+      </g>
+    </g>
+  </g>
+</svg>

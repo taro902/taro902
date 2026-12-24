@@ -2,12 +2,10 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/svg/hero_dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/svg/hero_light.svg">
-  <img alt="Systems, architecture, and verification banner" src="assets/svg/hero_dark.svg" width="100%">
+  <img alt="Systems, compilers, and verification banner" src="assets/svg/hero_dark.svg" width="100%">
 </picture>
 <br><br>
-<img src="assets/media/binary_black_hole.gif" width="540" alt="Relativistic simulation of inspiraling binary black holes merging and radiating spacetime curvature">
-<br>
-<sub><em>Two singularities merging into one cleaner state transition than your last sprint's distributed lock.</em></sub>
+<img src="assets/media/binary_black_hole.gif" width="540" alt="Relativistic simulation of inspiraling binary black holes merging">
 <br><br>
 <kbd>systems</kbd> <kbd>compilers</kbd> <kbd>kernels</kbd> <kbd>cryptography</kbd> <kbd>databases</kbd> <kbd>ml</kbd> <kbd>web &amp; ui</kbd> <kbd>formal specs</kbd>
 </div>
@@ -15,26 +13,29 @@
 <br>
 
 > [!IMPORTANT]
-> Most production incidents are not cosmic rays or rare hardware faults. They are Tuesday's "quick refactor" wrapped in four retry loops, an untyped JSON blob, and an optimistic assumption that the network behaves like a local variable. If a system cannot state its invariants before compiling, refuse bad input at the boundary, and fail loudly the moment reality drifts, it is not engineering. It is an expensive rumor running on someone else's electricity.
+> Most production outages I deal with aren't weird kernel bugs or bad DIMMs. They're a rushed change sitting behind four retry loops, an unvalidated payload, and someone guessing the network won't drop packets. Write down what has to hold before you write the code, reject bad input at the edge, and crash loudly when state stops making sense.
 
 <br>
 
-## Why Most Modern Software Feels Like Wet Cardboard
+## How Software Usually Rots
 
 <table>
 <tr>
-<td width="46%" align="center" valign="middle">
-<img src="assets/media/gravitational_waves_3d.gif" width="360" alt="3D gravitational wave simulation warping a spacetime lattice">
+<td width="44%" align="center" valign="middle">
+<img src="assets/media/hyperbolic_honeycomb.gif" width="340" alt="Raytraced 3D rotating {7,3,3} hyperbolic honeycomb in the Poincare ball">
 
 $$\text{Sanity} = \frac{\text{Verified Invariants}}{1 + \text{Runtime Deps} + \text{Silent Fallbacks}}$$
 
 </td>
-<td width="54%" valign="top">
+<td width="56%" valign="top">
 
-- **The 1.4 GB "Hello, World" Container:** Shipping an entire Debian userland, two compilers, and a transitive dependency graph older than your staging database so a microservice can rename three JSON fields. If your container image needs its own vulnerability newsletter, trim the graph before buying another scanner.
-- **N+1 ORM Archaeology:** Replacing one readable SQL query with forty lines of fluent magic that secretly runs 801 round-trips per page load, locks the wrong table, and still blames PostgreSQL in the postmortem.
-- **Vibes-Based ML Benchmarks:** Reporting four decimal places of accuracy on an unseeded notebook with target leakage baked directly into the train/test split, then calling the random number generator "robust generalization."
-- **Silent `catch {}` and `.unwrap()` Cowboys:** Swallowing an error in a bare catch block keeps the dashboard green right up until billing corrupts a week of records. Unwrapping an untrusted input in a hot path does the exact opposite at peak traffic. Both deserve a pager wired directly to a car horn.
+Stop shipping 1.4 GB Debian images to rename three JSON fields. Cut the dependency graph first; a CVE scanner won't save you from dragging two compilers and half a distro into prod.
+
+If your ORM runs 801 queries per page load, delete the ORM and write the SQL. It's usually twenty lines and won't lock the wrong table at noon.
+
+- No, I'm not installing 400 npm packages to align a grid. CSS already does that.
+- Unseeded ML evals with target leakage baked into the split aren't benchmarks. Pin the seed, check the split, log a baseline.
+- Bare `catch {}` blocks keep graphs green while billing rots underneath. Let bad state fail where it happened, not three services downstream, and stop scattering `.unwrap()` across untrusted request paths.
 
 </td>
 </tr>
@@ -53,29 +54,16 @@ $$\text{Sanity} = \frac{\text{Verified Invariants}}{1 + \text{Runtime Deps} + \t
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/svg/systems_matrix_dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/svg/systems_matrix_light.svg">
-  <img alt="Five-layer systems architecture stack diagram" src="assets/svg/systems_matrix_dark.svg" width="100%">
+  <img alt="Five-layer execution stack diagram" src="assets/svg/systems_matrix_dark.svg" width="100%">
 </picture>
 
 <br>
 
-```mermaid
-flowchart TD
-    A["Problem arrives on desk"] --> B{"Actually understood?"}
-    B -- "No" --> C["Delete assumptions, draw the memory layout"]
-    C --> B
-    B -- "Yes" --> D{"Hot path or strict ABI boundary?"}
-    D -- "Yes" --> E{"Need zero-UB safety net?"}
-    E -- "Yes" --> F["Rust no_std or Zig comptime"]
-    E -- "No" --> G["C11 with strict warnings and sanitizers"]
-    D -- "No" --> H{"Need to prove it before deploy?"}
-    H -- "Yes" --> I["Racket macros, formal spec, or property tests"]
-    H -- "No" --> J{"Data query, glue, or UI?"}
-    J -- "Data" --> K["SQL window query before touching app code"]
-    J -- "Glue" --> L["POSIX shell with set -eu, or Python"]
-    J -- "UI" --> M["Semantic HTML, modern CSS, minimal strict TS"]
-    J -- "No idea" --> N["Wait: did you invent a framework again?"]
-    N --> O["Stop. Take a walk. Use boring tools."]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/svg/tool_router_dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/svg/tool_router_light.svg">
+  <img alt="Tool router decision circuit" src="assets/svg/tool_router_dark.svg" width="100%">
+</picture>
 
 <br>
 
@@ -85,12 +73,12 @@ flowchart TD
   <img alt="Harmonic wave section divider" src="assets/svg/wave_divider_dark.svg" width="100%">
 </picture>
 
-## Capability Radar &amp; Icon Wall
+## Domain Profile &amp; Stack
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/svg/polyglot_radar_dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/svg/polyglot_radar_light.svg">
-  <img alt="Six-axis capability radar and engineering discipline spectrum" src="assets/svg/polyglot_radar_dark.svg" width="100%">
+  <img alt="Domain profile radar and engineering disciplines" src="assets/svg/polyglot_radar_dark.svg" width="100%">
 </picture>
 
 <br>
@@ -99,51 +87,51 @@ flowchart TD
 <tr>
 <td width="50%" align="center" valign="middle">
 <img src="https://skillicons.dev/icons?i=c,cpp,java,py,js,ts&perline=6" alt="Core languages">
-<br><sub><strong>Core Six</strong> — where bugs lose their hiding spots first.</sub>
+<br><sub>core</sub>
 </td>
 <td width="50%" align="center" valign="middle">
-<img src="https://skillicons.dev/icons?i=go,rust,php,ruby,kotlin,swift&perline=6" alt="Production languages">
-<br><sub><strong>Production Rotation</strong> — shipped, paged, patched, still upright.</sub>
+<img src="https://skillicons.dev/icons?i=go,rust,php,ruby,kotlin,swift&perline=6" alt="Backend and native languages">
+<br><sub>backend &amp; native</sub>
 </td>
 </tr>
 <tr>
 <td width="50%" align="center" valign="middle">
-<img src="https://skillicons.dev/icons?i=dart,lua,r,matlab,haskell,bash&perline=6" alt="Embedded, numeric, and shell languages">
-<br><sub><strong>Scripting, Numerics &amp; Legacy</strong> — comfortable inside older repos with zero nostalgia.</sub>
+<img src="https://skillicons.dev/icons?i=dart,lua,r,matlab,haskell,bash&perline=6" alt="Scripting and math languages">
+<br><sub>scripting &amp; math</sub>
 </td>
 <td width="50%" align="center" valign="middle">
 <img src="https://skillicons.dev/icons?i=html,css,nodejs,react,vue,flutter&perline=6" alt="Web and mobile stack">
-<br><sub><strong>Web &amp; Mobile Surfaces</strong> — pixels that stay responsive without melting a laptop fan.</sub>
+<br><sub>web &amp; mobile</sub>
 </td>
 </tr>
 <tr>
 <td width="50%" align="center" valign="middle">
-<img src="https://skillicons.dev/icons?i=cs,ocaml,scala,elixir,clojure,zig&perline=6" alt="Functional and systems wave">
-<br><sub><strong>Functional &amp; New Wave</strong> — compilers with standards and runtimes with opinions.</sub>
+<img src="https://skillicons.dev/icons?i=cs,ocaml,scala,elixir,clojure,zig&perline=6" alt="Functional and systems languages">
+<br><sub>functional</sub>
 </td>
 <td width="50%" align="center" valign="middle">
 <img src="https://skillicons.dev/icons?i=express,nextjs,tailwind,graphql&perline=4" alt="Services and APIs">
-<br><sub><strong>Services &amp; APIs</strong> — wire protocols and boundary glue kept on a short leash.</sub>
+<br><sub>services</sub>
 </td>
 </tr>
 <tr>
 <td width="50%" align="center" valign="middle">
-<img src="https://skillicons.dev/icons?i=mysql,postgres,sqlite,mongo,redis&perline=5" alt="Data layer">
-<br><sub><strong>Storage Engines</strong> — where truth lives until someone skips a transaction.</sub>
+<img src="https://skillicons.dev/icons?i=mysql,postgres,sqlite,mongo,redis&perline=5" alt="Storage engines">
+<br><sub>storage</sub>
 </td>
 <td width="50%" align="center" valign="middle">
-<img src="https://skillicons.dev/icons?i=pytorch,tensorflow,opencv,arduino&perline=4" alt="Machine learning and embedded">
-<br><sub><strong>ML &amp; Hardware</strong> — tensors, vision pipelines, and microcontrollers without cloud drama.</sub>
+<img src="https://skillicons.dev/icons?i=pytorch,tensorflow,opencv,arduino&perline=4" alt="Machine learning and hardware">
+<br><sub>ml &amp; hardware</sub>
 </td>
 </tr>
 <tr>
 <td width="50%" align="center" valign="middle">
 <img src="https://skillicons.dev/icons?i=aws,gcp,azure,cloudflare,vercel,netlify&perline=6" alt="Cloud platforms">
-<br><sub><strong>Cloud</strong> — rented computers billed by the second for preventable retries.</sub>
+<br><sub>cloud</sub>
 </td>
 <td width="50%" align="center" valign="middle">
-<img src="https://skillicons.dev/icons?i=docker,githubactions,linux,git,vscode,vim&perline=6" alt="Platform and tooling">
-<br><sub><strong>Platform &amp; Ops</strong> — the unglamorous plumbing that actually keeps lights on.</sub>
+<img src="https://skillicons.dev/icons?i=docker,githubactions,linux,git,vscode,vim&perline=6" alt="Operations and tooling">
+<br><sub>ops</sub>
 </td>
 </tr>
 </table>
@@ -156,49 +144,48 @@ flowchart TD
   <img alt="Harmonic wave section divider" src="assets/svg/wave_divider_dark.svg" width="100%">
 </picture>
 
-## Languages (Zero Star Ratings, Zero Fiction)
+## Languages
 
 ### Daily Drivers
 
-- ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white) — Fast for prototypes, honest pipelines, and reproducible experiments. Still gets profiled the moment someone blames the interpreter for an `O(n^2)` loop.
-- ![C](https://img.shields.io/badge/C-A8B9CC?style=flat&logo=c&logoColor=white) — Zero illusions between source code and bytes on the cache line. Every pointer carries a receipt, and undefined behavior is not a creative choice.
-- ![Racket](https://img.shields.io/badge/Racket-8E24AA?style=flat&logo=racket&logoColor=white) — Hygienic macros turn repetitive boilerplate into compile-time invariants. Also ruins your tolerance for string-concatenated "code generation."
-- ![Java](https://img.shields.io/badge/Java-B07219?style=flat&logo=openjdk&logoColor=white) — Primitive arrays and flat hot paths. If you allocate boxed objects inside a tight loop, you are volunteering the garbage collector for cardio.
-- ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=323330) — Runs everywhere whether anyone asked or not. Surprisingly tolerable once you stop shipping megabytes of polyfills for CSS layout problems.
-- ![SQL](https://img.shields.io/badge/SQL-4479A4?style=flat&logo=mysql&logoColor=white) — Set-based reasoning, CTEs, and window functions before dragging a hundred thousand rows into app memory just to run `.filter()`.
-- ![POSIX shell](https://img.shields.io/badge/POSIX%20shell-4EAA25?style=flat&logo=gnubash&logoColor=white) — Small, quoted, fail-fast scripts that refuse silent continuation. If it grows past a page of conditionals, promote it to a real compiler.
+- ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white) — Fast for prototypes, glue scripts, and reproducible evals. Profile it before blaming CPython for an `O(n^2)` loop.
+- ![C](https://img.shields.io/badge/C-A8B9CC?style=flat&logo=c&logoColor=white) — Direct memory layout, predictable binaries, no hidden runtime. Build with `-Wall -Wextra` and run ASan/UBSan; undefined behavior isn't a shortcut.
+- ![Racket](https://img.shields.io/badge/Racket-8E24AA?style=flat&logo=racket&logoColor=white) — Hygienic macros turn boilerplate checks into compile-time errors. Hard to tolerate string-template codegen after using it.
+- ![Java](https://img.shields.io/badge/Java-B07219?style=flat&logo=openjdk&logoColor=white) — Solid when you stick to primitive arrays and flat layouts. Boxed objects inside tight loops just thrash the GC.
+- ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=323330) — Runs in every browser whether anyone asked or not. Fine once you stop shipping polyfills for things CSS already solves.
+- ![SQL](https://img.shields.io/badge/SQL-4479A4?style=flat&logo=mysql&logoColor=white) — CTEs and window functions in the database beat pulling 100k rows into app memory just to run `.filter()`.
+- ![POSIX shell](https://img.shields.io/badge/POSIX%20shell-4EAA25?style=flat&logo=gnubash&logoColor=white) — Short, quoted, `set -eu`. Once a script needs real data structures or nested branches, move it to Python or Go.
 
-### Production &amp; Systems
+### Production, Systems, Scientific &amp; Legacy
 
-- **Rust** — Arguing with the borrow checker at compile time is wildly cheaper than arguing with a core dump at 3 a.m.
-- **Zig** — Explicit allocators, `comptime` checks, and zero hidden control flow trying to be clever behind your back.
-- **TypeScript** — Structural types save refactoring weekends; `as any` simply postpones the invoice with interest.
-- **HTML &amp; CSS** — Semantic markup and native layout primitives solve half the "JS state bugs" people invent custom hooks for.
-- **Go** — Deliberately boring concurrency and readable binaries. Occasionally verbose, rarely mysterious.
-- **C++** — Modern subsets, strict ownership, AddressSanitizer enabled. Legacy macro soup stays quarantined behind hazard tape.
-- **Kotlin / Swift / Dart** — Solid mobile and client workhorses where nullability is a type decision rather than a guessing game.
-- **Elixir** — Supervision trees and isolated processes that treat failure as a recoverable event instead of an existential crisis.
-- **PHP / Ruby / C# / PowerShell** — Paid real bills in the wild, hardened ugly legacy edges, and kept Windows automation from requiring ritual sacrifice.
-
-### Scientific, Functional &amp; Legacy
-
-- **Lua** — Tiny, fast, embedded everywhere without dragging a runtime tractor along.
-- **R** — Data frames and statistical tooling with sharp opinions and publication-grade plots.
-- **MATLAB** — Control theory, matrices, and signal analysis scars that never fully fade.
-- **Haskell** — Purity clarifies state boundaries the instant you stop treating monads like secret society passwords.
-- **Julia** — Numerics without translating every proof twice between whiteboard and C.
-- **OCaml** — Algebraic data types, pattern matching, and compilers that catch your shortcuts politely.
-- **Fortran** — Old numeric kernels still outperform shiny rewrites when nobody breaks the stride layout.
-- **COBOL** — Still quietly settling transactions while conference talks announce its funeral.
-- **x86 assembly** — Read fluently when the optimizer gets creative; written sparingly when nothing else keeps the cycle count honest.
-- **Prolog** — Logic unification rewires how you debug constraints in every other language.
+| Track | Language | Notes |
+| --- | --- | --- |
+| Production &amp; Systems | Rust | Borrow checker fights stay at compile time instead of inside a core dump. |
+| Production &amp; Systems | Zig | Explicit allocators, `comptime` checks, no hidden control flow. |
+| Production &amp; Systems | TypeScript | Useful for catching refactor fallout; `as any` defeats the point. |
+| Production &amp; Systems | HTML &amp; CSS | Native layout primitives delete half the state hooks people write in JS. |
+| Production &amp; Systems | Go | Boring concurrency, fast builds, readable binaries. Verbose, rarely surprising. |
+| Production &amp; Systems | C++ | Modern subset, strict ownership, sanitizers on. Keep legacy macro soup quarantined. |
+| Production &amp; Systems | Kotlin / Swift / Dart | Client and mobile work where nullability is a type decision. |
+| Production &amp; Systems | Elixir | Supervision trees isolate crashes instead of turning one bad message into an outage. |
+| Production &amp; Systems | PHP / Ruby / C# / PowerShell | Legacy prod maintenance and Windows automation without rewriting working edges. |
+| Scientific &amp; Legacy | Lua | Tiny embeddable runtime with minimal overhead. |
+| Scientific &amp; Legacy | R | Data frames, opinionated stats tooling, solid plots out of the box. |
+| Scientific &amp; Legacy | MATLAB | Matrices, control theory, and signal analysis. |
+| Scientific &amp; Legacy | Haskell | Pure boundaries clarify state once you drop the monad folklore. |
+| Scientific &amp; Legacy | Julia | Fast numerics without porting every formula twice to C. |
+| Scientific &amp; Legacy | OCaml | ADTs, pattern matching, and a fast compiler that catches skipped cases. |
+| Scientific &amp; Legacy | Fortran | Stride-friendly numeric loops that still outrun plenty of rewrites. |
+| Scientific &amp; Legacy | COBOL | Batch ledgers still clearing transactions quietly. |
+| Scientific &amp; Legacy | x86 assembly | Read when checking compiler output; written by hand only when cycles actually count. |
+| Scientific &amp; Legacy | Prolog | Logic unification changes how you debug constraint problems everywhere else. |
 
 <details>
-<summary><strong>Reading fluency — languages I can audit without reaching for excuses</strong></summary>
+<summary><strong>Reading fluency</strong></summary>
 
 Scala · Clojure · Objective-C · Groovy · F# · Erlang · Ada · Nim · Crystal · Perl · Tcl
 
-Not daily hammers, still trivial to trace through a call stack, spot the broken assumption, and hand back a clean diff.
+Not daily tools, but I can trace a call stack, spot the bad assumption, and send back a clean diff.
 
 </details>
 
@@ -212,12 +199,12 @@ Not daily hammers, still trivial to trace through a call stack, spot the broken 
 
 ## Polyglot Proof Showcase
 
-Talk is cheap and badges are free. Seven minimal, self-contained micro-kernels — no frameworks, no stubs, no `TODO: handle edge case`.
+Seven self-contained micro-kernels. No frameworks, no stubs, no skipped edge cases.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/svg/kernel_oscilloscope_dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/svg/kernel_oscilloscope_light.svg">
-  <img alt="Seven-channel polyglot kernel telemetry oscilloscope" src="assets/svg/kernel_oscilloscope_dark.svg" width="100%">
+  <img alt="Seven-channel polyglot kernel oscilloscope" src="assets/svg/kernel_oscilloscope_dark.svg" width="100%">
 </picture>
 
 <br>
@@ -563,36 +550,52 @@ ORDER BY service, bucket_ts;
   <img alt="Harmonic wave section divider" src="assets/svg/wave_divider_dark.svg" width="100%">
 </picture>
 
-## ML, Verification &amp; CI Without the Circus
+## ML, Verification &amp; CI
+
+<table>
+<tr>
+<td width="33%" align="center" valign="middle">
+<img src="assets/media/accretion_disk.gif" width="100%" alt="Relativistic simulation of a black hole accretion disk and corona">
+</td>
+<td width="33%" align="center" valign="middle">
+<img src="assets/media/supernova_shockwave.gif" width="100%" alt="Simulation of an expanding supernova shockwave">
+</td>
+<td width="33%" align="center" valign="middle">
+<img src="assets/media/tidal_disruption.gif" width="100%" alt="Simulation of a tidal disruption event near a black hole">
+</td>
+</tr>
+</table>
+
+<br>
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-<img src="assets/media/accretion_disk.gif" width="100%" alt="Relativistic visualization of a black hole accretion disk">
-
 ### Reproducible ML &amp; Formal Guardrails
 
-A model run without a pinned seed, an explicit split check, and a logged baseline is astrology with GPU billing. Training pipelines here freeze random state before the first batch, run leakage checks before hyperparameter sweeps, and keep evaluation gates wired with permission to fail the merge.
+If a training run doesn't pin its seed, check the split for leakage, and log a simple baseline, the metric doesn't mean anything. Freeze random state before the first batch and wire eval gates so they can fail the merge.
 
-If an invariant can be checked statically — type refinement, property fuzzing, sanitizer pass, or diff-level policy — it runs in CI before a human wastes a review comment on it.
+Anything a machine can check belongs in CI: types, property tests, fuzzing, sanitizers, diff policies. Humans shouldn't spend review comments catching stuff a compiler or check catches in two seconds.
 
-<p align="center"><img src="https://media.giphy.com/media/13HgwGsXF0aiGY/giphy.gif" width="240" alt="Fast mechanical typing hands"></p>
+<p align="center"><img src="assets/media/hopf_fibration.gif" width="240" alt="3D Hopf fibration circles in the three-sphere"></p>
 
 </td>
 <td width="50%" valign="top">
 
-<img src="assets/media/supernova_shockwave.gif" width="100%" alt="Simulation of an expanding supernova shockwave">
-
 ### Self-Maintaining CI &amp; Daily Carry
 
-Automation belongs in diff-gated pipelines with concurrency groups, loop guards, and reproducible lockfiles — not in a wiki page that went stale before the quarter ended. Generated assets validate cleanly before commit, and broken checks fail loudly instead of greenwashing main.
+Put automation in diff-gated pipelines with concurrency groups, loop guards, and pinned lockfiles. Stale wiki runbooks don't run on push. Generated files get checked before commit, and broken jobs stay red.
 
 <br>
 
 **Toolbox cloud**
 
 <kbd>neovim</kbd> <kbd>tmux</kbd> <kbd>ripgrep</kbd> <kbd>fzf</kbd> <kbd>gh cli</kbd> <kbd>postman</kbd> <kbd>grafana</kbd> <kbd>prometheus</kbd> <kbd>nginx</kbd> <kbd>redis-cli</kbd> <kbd>psql</kbd> <kbd>jq</kbd> <kbd>sed</kbd> <kbd>awk</kbd> <kbd>strace</kbd> <kbd>gdb</kbd> <kbd>valgrind</kbd> <kbd>perf</kbd> <kbd>htop</kbd> <kbd>wireshark</kbd>
+
+<br><br>
+
+<p align="center"><img src="https://media.giphy.com/media/13HgwGsXF0aiGY/giphy.gif" width="240" alt="Office desk catching fire"></p>
 
 </td>
 </tr>
@@ -606,16 +609,16 @@ Automation belongs in diff-gated pipelines with concurrency groups, loop guards,
   <img alt="Harmonic wave section divider" src="assets/svg/wave_divider_dark.svg" width="100%">
 </picture>
 
-## Operating Code &amp; Currently Messing With
+## Operating Code
 
 > [!CAUTION]
-> **Code Review Pet Peeves:** Empty `catch` blocks that hide failure modes behind a fake `200 OK`. `TODO` comments with no owner, bound, or exit condition. Helper wrappers that rename a standard library call without enforcing a single invariant. Benchmarks pasted without hardware specs, input size, warm-up count, or variance.
+> Things that get sent back in review: empty `catch` blocks hiding crashes behind a `200 OK`, unowned `TODO`s with no exit condition, thin wrappers that rename stdlib calls without adding a check, and benchmarks posted without hardware, input size, warm-up count, or variance.
 
-1. **Errors name the violated contract.** Logs written like diary entries waste everybody's pager budget.
-2. **Every performance claim ships with a reproducer.** Adjectives do not move tail latency.
-3. **One kernel, zero accidental forks.** Duplicate logic always diverges in the least convenient branch.
-4. **Delete dead abstractions immediately.** Backward compatibility for code with zero callers is just hoarding.
-5. **Optimizers trust proofs, not luck.** Measure allocations, branch misses, and lock contention before guessing.
+1. Name the broken contract in error messages. Don't write diary entries into logs.
+2. Performance claims need a reproducer. Adjectives don't lower p99.
+3. Keep one implementation. Copied logic always diverges in the branch nobody tests.
+4. Delete dead abstractions. You don't owe backward compatibility to zero callers.
+5. Measure allocations, branch misses, and lock contention before guessing what's slow.
 
 <br>
 
@@ -623,16 +626,16 @@ Automation belongs in diff-gated pipelines with concurrency groups, loop guards,
 <tr>
 <td width="62%" valign="top">
 
-### Currently Messing With
+### Currently Building &amp; Breaking
 
-- **Lock-free ring topologies &amp; memory-ordering proofs** — verifying wait-free producer/consumer handoffs under weak memory models without sprinkling fences like seasoning.
-- **Hygienic compile-time DSLs** — pushing structural validation out of runtime checks and straight into macro expansion so invalid states stop compiling.
-- **Self-auditing CI graphs** — deterministic pipelines that diff their own generated artifacts, reject silent drift, and refuse to emit empty churn commits.
-- **Compact zero-JS browser interfaces** — container queries, fluid layout primitives, and strict accessibility budgets that load faster than a bundler finishes waking up.
+- Lock-free rings and weak-memory ordering proofs, without tossing fences everywhere just to make tests pass.
+- Hygienic compile-time DSLs that reject bad shapes during macro expansion instead of at runtime.
+- Self-auditing CI pipelines that diff generated artifacts, catch drift, and never push empty churn commits.
+- Small browser UIs using native container queries and CSS layout instead of waiting on a bundler.
 
 </td>
 <td width="38%" align="center" valign="middle">
-<img src="https://media.giphy.com/media/LmNwrBhejkK9EFP504/giphy.gif" width="220" alt="Focused cat typing rapidly on a laptop">
+<img src="https://media.giphy.com/media/LmNwrBhejkK9EFP504/giphy.gif" width="220" alt="Cat typing furiously on a laptop">
 </td>
 </tr>
 </table>
@@ -647,10 +650,14 @@ Automation belongs in diff-gated pipelines with concurrency groups, loop guards,
 
 ## Contact
 
-Open an issue with a minimal reproducer, expected output, actual output, and exact environment details. "It doesn't work on my machine" gets treated as a shipping request for your laptop. Bring a clean witness and you get a clean fix.
+Open an issue with a minimal reproducer, expected output, actual output, and exact environment. No repro, no triage; I can't debug a screenshot.
 
 <div align="center">
-<img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif" width="180" alt="Dog typing furiously at a keyboard">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/svg/footer_signal_dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/svg/footer_signal_light.svg">
+  <img alt="Closing signal banner" src="assets/svg/footer_signal_dark.svg" width="100%">
+</picture>
 <br><br>
-<sub><em>Astrophysics simulations: NASA / Goddard Space Flight Center Conceptual Image Lab &amp; Scientific Visualization Studio (Public Domain).</em></sub>
+<sub>Astrophysics visuals: NASA / Goddard Space Flight Center Scientific Visualization Studio (Public Domain). 3D geometry animations: Roice Nelson &amp; Brnbrnz via Wikimedia Commons (CC BY-SA 4.0).</sub>
 </div>
